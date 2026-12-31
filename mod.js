@@ -656,7 +656,7 @@ else camY = giro;
           for (const s of [-1, 1]) for (const z of [-6, 6]) o.tubo(s * 21.98, .1, c + z, .05, .05, 5.4, 8, VERDE);
         }, 0, 0, 0, 0, true, g);
         for (const s of [-1, 1]) { const px = s * 20.05; malla(g, 3.08, 2.2, px + s * .78, 1.03, c, Math.PI / 2, .16, '#ffffff', 0); for (const z of [-1.54, 1.54]) malla(g, .8, 1.9, px + s * .4, .98, c + z, 0, .16, '#ffffff'); malla(g, 12, 2.3, s * 21.98, 4.3, c, Math.PI / 2, .3, '#dfe6e1'); }
-        valla(g, 0, P.valla, 3); E.add(g); }
+        valla(g, 0, P.valla, 3); E.add(NUCLEO.suelda(g)); }
 
       // --- baloncesto 3×3 reglamentario (15 × 11 m), detrás de las gradas
       { const g = new THREE.Group(), [X, Z] = P.p(B.bx, B.bz); g.position.set(X, B.y, Z); giro(g, B);
@@ -669,7 +669,7 @@ else camY = giro;
           o.geo(new THREE.TorusGeometry(.23, .012, 6, 20), '#d9541e', 0, 3.05, -3.93, Math.PI / 2); o.caja(0, 3.02, -4.2, .12, .05, .16, '#d9541e');
         }, 0, 0, 0, 0, true, g);
         for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; malla(g, .22, .42, Math.cos(a) * .17, 2.83, -3.93 + Math.sin(a) * .17, -a + Math.PI / 2, .1, '#ffffff', -.12); }
-        valla(g, 0, P.vallaB.map(a => a.map((v, i) => v - (i % 2 ? B.bz : B.bx))), 2.4); E.add(g); }
+        valla(g, 0, P.vallaB.map(a => a.map((v, i) => v - (i % 2 ? B.bz : B.bx))), 2.4); E.add(NUCLEO.suelda(g)); }
 
       // --- focos, bancos, papeleras y cartel: a la altura del terreno de cada punto
       const en = ([a, b], f, giro_ = 0) => { const [x, z] = P.p(a, b), y = alto(x, z); levanta(f, x, y, z, P.r + giro_); return [x, y, z]; };

@@ -46,6 +46,12 @@ const GRAFICA = (() => {
   cambia('lights_pars_begin', 'vec3 irradiance = mix( hemiLight.groundColor, hemiLight.skyColor, hemiDiffuseWeight );', 'vec3 irradiance = mix( hemiLight.groundColor, hemiLight.skyColor, hemiDiffuseWeight )*uGa.z*PI;');
   C.color_fragment = '#if defined(USE_COLOR)||defined(USE_COLOR_ALPHA)\ndiffuseColor.rgb*=vColor.rgb;\n#endif'; // el cuarto canal del color guarda la altura sobre la calle, no transparencia
 
+  /* (v42) Sombra del sol con menos cuentas y el mismo resultado: donde la cara mira al lado contrario la luz es cero, así que ni se consulta;
+     y el disco de muestras se gira entero con un solo seno y coseno en vez de calcular uno por muestra. Las hojas, que dejan pasar la luz, ponen su propia CARA_SOL. */
+  cambia('lights_fragment_begin', '( directLight.visible && receiveShadow ) ? getShadow( directionalShadowMap', '( directLight.visible && receiveShadow && CARA_SOL ) ? getShadow( directionalShadowMap');
+  C.lights_pars_begin += '\n#define CARA_SOL (uGa.y>0.&&dot(geometryNormal,directLight.direction)>0.)\n';
+  { const k = 'shadowmap_pars_fragment', Kv = ['0.316227766,0.000000000', '-0.403873568,0.369981272', '0.061819323,-0.704399298', '0.509056474,0.663974026', '-0.934181237,-0.165243507']; C[k] = C[k].replace(/float phi = interleavedGradientNoise\( gl_FragCoord\.xy \) \* PI2;/g, q => q+'float gS=sin(phi),gK=cos(phi);mat2 gD=mat2(gK,gS,-gS,gK);').replace(/vogelDiskSample\( (\d), 5, phi \)/g, (q, i) => `(gD*vec2(${Kv[i]}))`); }
+
   // cielo abierto: la luz ambiente baja donde las casas tapan el cielo, y lo que falta vuelve rebotado y más cálido
   const HEMI = `vec3 cieloG=vec3(1.);float abG=1.;if(uCr.z>0.&&uGa.y>.5){vec3 wG=(vec4(geometryPosition,0.)*viewMatrix).xyz+cameraPosition,nG=(vec4(geometryNormal,0.)*viewMatrix).xyz;vec2 pG=(wG.xz+nG.xz*(${LIGERO ? '.9' : '1.'})-uCr.xy)/uCr.zw;vec2 eG=abs(pG-.5);if(max(eG.x,eG.y)<.5){float hG=wG.y-texture2D(uTe,((wG.xz-uCr.xy)/uCt.xy*(uCt.zw-1.)+.5)/uCt.zw).r;vec4 c=texture2D(uCv,pG);float a=hG<3.?mix(c.x,c.y,clamp((hG-.4)/2.6,0.,1.)):hG<6.5?mix(c.y,c.z,(hG-3.)/3.5):mix(c.z,c.w,clamp((hG-6.5)/4.5,0.,1.));a=mix(clamp(a/.52,0.,1.),a,smoothstep(.2,.7,nG.y));a=mix(a,1.,smoothstep(12.,17.,hG));a=mix(1.,a,smoothstep(.5,.47,max(eG.x,eG.y)));abG=a;cieloG=vec3(a)+vec3(.68,.58,.46)*(1.-a)*(.55+.45*a);}}`;
   cambia('lights_fragment_begin', '#if defined( RE_IndirectDiffuse )', HEMI+'\n#if defined( RE_IndirectDiffuse )');

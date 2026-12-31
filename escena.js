@@ -153,7 +153,7 @@ pueblo.coches.forEach(m => { const g = new THREE.Mesh(new THREE.PlaneGeometry(2.
 const centroG = new THREE.Vector3(), DIN = [];
 function remate() { const u = cielo.material.uniforms, b = u.b.value, t = performance.now()/1000 % 3600; u.t.value = t; LUZ.uT.value = t % 600; const g = GRAFICA.U, no = u.e.value; g.uGs.value.set(u.s.value.x, u.s.value.y, u.s.value.z, no > 0 ? .12 : lim(.95-u.s.value.y*1.05, .16, .72)); g.uGh.value.set(u.c.value.r, u.c.value.g, u.c.value.b, 0);
   if (E.fog) E.fog.color.setRGB(Math.pow(b.r, 2.2), Math.pow(b.g, 2.2), Math.pow(b.b, 2.2)); altoPx.value = AL*R.getPixelRatio()*(GRAFICA.Q.nivel ? GRAFICA.Q.escala : 1); GRAFICA.grado.k.value.y = no > 0 ? .34 : .13; }
-function pintaE() { remate(); const P = sigue(); centroG.set(P.x*.45+cam.position.x*.55, P.y || alto(P.x, P.z), P.z*.45+cam.position.z*.55); GRAFICA.pinta(E, cam, sol, centroG); }
+function pintaE() { remate(); const P = sigue(); centroG.set(P.x*.45+cam.position.x*.55, P.y || alto(P.x, P.z), P.z*.45+cam.position.z*.55); enCuadro(); ARBOLES.enCuadro(cam); GRAFICA.pinta(E, cam, sol, centroG); }
 // baja y sube la calidad por escalones pequeños, con margen entre bajar y subir para que no vaya y venga
 // v38: la calidad ya no baja nunca sola. «Automático» empieza en normal y, si al aparato le sobra fuerza, sube; si se pasa, vuelve a normal y se acuerda.
 // Lo que sí se ajusta solo es el ritmo: si no llega a 60 con holgura se queda en 30 clavados, que se ve más suave que un número que baila.

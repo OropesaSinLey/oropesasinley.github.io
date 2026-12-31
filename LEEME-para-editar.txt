@@ -1,4 +1,4 @@
-OROPESA SIN LEY v41 - COMO JUGARLO Y COMO EDITARLO
+OROPESA SIN LEY v42 - COMO JUGARLO Y COMO EDITARLO
 
 PARA JUGAR
 1. Descomprime el ZIP entero (no lo abras desde dentro del ZIP).
@@ -77,3 +77,6 @@ MARCADOR (v40)
 marcador.js: nombre del jugador, cronómetro de carreras y misiones, pantalla del marcador y repeticiones contrarreloj.
 functions/api: servidor del marcador en Cloudflare Pages, con la base de datos D1 «oropesa-marcador» (variable BD). En _reglas.js está el tiempo mínimo admitido de cada prueba. _routes.json hace que solo /api pase por el servidor.
 Fuera de oropesasinley.pages.dev el juego funciona igual, pero sin marcador común.
+
+OPTIMIZACION (v42)
+three.min.js lleva cuatro retoques en lo que toca a los lotes (BatchedMesh): no lo cambies por otro sin repetirlos. lote.js: criba. nucleo.js: suelda y agrupa, para juntar piezas fijas con el mismo material; no sueldes nada que se mueva.
