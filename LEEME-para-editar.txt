@@ -60,6 +60,12 @@ batalla_terreno.js    Alturas del castillo para las balas. Se genera solo: no to
 pueblo.js, castillo.js, orozco.js, fachadas.js, negocios.js   Edificios y calles.
 datos.js, relieve.js, catastro.js, escala.js   Plano real del pueblo. Mejor no tocarlos.
 index.html    Pantalla de inicio, botones y estilos.
+futbol_sala.js Minijuego de fútbol sala: partido 1 contra 1, tanda de penaltis,
+               física del balón, IA, cámara, controles y recompensas.
+
+DOCUMENTACION DEL MINIJUEGO
+FUTBOL_SALA.md explica las reglas, controles, pruebas locales y el procedimiento
+para entregar los cambios al dueño mediante una rama y un pull request.
 
 CAMBIOS FACILES PARA EMPEZAR
 - Una frase: busca el texto en mod.js o misiones.js y cambialo sin borrar las comillas.
