@@ -1,4 +1,4 @@
-OROPESA SIN LEY v39 - COMO JUGARLO Y COMO EDITARLO
+OROPESA SIN LEY v40 - COMO JUGARLO Y COMO EDITARLO
 
 PARA JUGAR
 1. Descomprime el ZIP entero (no lo abras desde dentro del ZIP).
@@ -72,3 +72,8 @@ IMPORTANTE
 - Editar esta copia no cambia la web. Para subir cambios hay que pasarselos al dueno del repositorio.
 - No borreis CREDITOS.txt ni los creditos del menu: el mapa del IGN, el Catastro y las bibliotecas obligan a citarlos.
 - Si anadis a alguien real, que sea mayor de edad y os de permiso.
+
+MARCADOR (v40)
+marcador.js: nombre del jugador, cronómetro de carreras y misiones, pantalla del marcador y repeticiones contrarreloj.
+functions/api: servidor del marcador en Cloudflare Pages, con la base de datos D1 «oropesa-marcador» (variable BD). En _reglas.js está el tiempo mínimo admitido de cada prueba. _routes.json hace que solo /api pase por el servidor.
+Fuera de oropesasinley.pages.dev el juego funciona igual, pero sin marcador común.
