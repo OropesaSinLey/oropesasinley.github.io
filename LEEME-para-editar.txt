@@ -1,4 +1,4 @@
-OROPESA SIN LEY v43 - COMO JUGARLO Y COMO EDITARLO
+OROPESA SIN LEY v44 - COMO JUGARLO Y COMO EDITARLO
 
 PARA JUGAR
 1. Descomprime el ZIP entero (no lo abras desde dentro del ZIP).
@@ -82,3 +82,4 @@ OPTIMIZACION (v42)
 three.min.js lleva cuatro retoques en lo que toca a los lotes (BatchedMesh): no lo cambies por otro sin repetirlos. lote.js: criba. nucleo.js: suelda y agrupa, para juntar piezas fijas con el mismo material; no sueldes nada que se mueva.
 
 fiesta.js (v43): felicitacion de Ano Nuevo, solo el 1 de enero. Se enciende y se apaga sola.
+lagartera.js (v44): primera mision, "Las piedras del castillo": los cerdos de Lagartera, la pelea del patio, la persecucion y el final. La cara y el traje de Pepe Pino estan en caras.js (FICHAS, pepepino), figuras2.js (sobreveste) y mundo.js (ASPECTO, ventura).

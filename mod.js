@@ -1317,7 +1317,7 @@ else camY = giro;
       mis.fin = () => { corro.g = null; corro.harto = reloj + 15; for (const e of G) { if (e.dentro) { const q = cerca(pos().x + azar(3, -3), pos().z + azar(3, -3), .7); e.x = q.x; e.z = q.z; } e.dentro = e.guardia = false; e.m.visible = true; e.meta = null; } };
       if (J.coche) { baja(true); }
       corro.g = e => { e.v = 0; e.a = Math.atan2(J.x - e.x, J.z - e.z); };
-      yield* hablan(['Blanco', '¡Hombre, el sobrino de Ventura! Hoy toca ronda. ¡El último en llegar al bar, paga!'], ['Alejandro', 'Tú no bebes, que luego conduces.']);
+      yield* hablan(['Blanco', '¡Hombre, el amigo de Pepe Pino! Hoy toca ronda. ¡El último en llegar al bar, paga!'], ['Alejandro', 'Tú no bebes, que luego conduces.']);
       // 1. carrera a pie
       const bares = rutaBares.filter(b => dist(b, J) > 45).sort((a, b) => dist(a, J) - dist(b, J)), bar = bares[0] || rutaBares[(idxBarCutty + 1) % 4], D = rutaDe(bar), V = { blanco: 5.0, alejandro: 4.7, vazquez: 5.25 }, llegado = [];
       ponMeta(bar, 2.4);
