@@ -2,7 +2,7 @@
    MOD PERSONALIZADO OROPESA SIN LEY v5
    - Fix definitivo barra de vida (Katy): cero parpadeo y cura/respawn correcto
    - Pistas de la Calle Ferial (fútbol sala y baloncesto 3x3) + Santi
-   - Lagartera fuera del pueblo, al oeste en el borde del mapa al final de Calle Lagartera (4 casas chuecas)
+   - Lagartera: el pueblo de verdad está en lagartera_mapa.js y lagartera_pueblo.js; aquí, los cuatro pajares de sus eras y la misión de Santi
    - Gabriel (El Medievo / Peña el Jaleo): misión "El altavoz secuestrado" + barra libre en El Medievo
    - Todo lo anterior: Katy, Gusi (ratio bajo), Peña el Jaleo (interior 3D hormigón y uralita),
      DJ Herrero (Micrófono), Bazar Aliko, Doner Kebab, El Medievo (Ángel calvo + Gabriel),
@@ -187,18 +187,13 @@
     const posPistas = { x: PISTAS.p(0, -.55)[0], z: PISTAS.p(0, -.55)[1] };
     const posSanti  = { x: PISTAS.p(-24.2, 6.5)[0], z: PISTAS.p(-24.2, 6.5)[1] };
 
-    // Lagartera: FUERA del pueblo, al oeste en el borde del mapa al final de Calle Lagartera
-    // (Calle Lagartera acaba en x=-598, z=347.3, donde acababa el mapa hasta la v13).
-    const LAG = {
-      entrada: { x: -600, z: 347.4 },
-      centro:  { x: -643, z: 352.4 },
-      casas: [
-        { id: 'pajar',   n: 'el pajar chueco',       x: -622, z: 332.4, w: 5.8, h: 3.3, d: 4.6, rot:  0.29, teja: '#c9a44a', pared: '#dfd2b5', inc:  0.05 },
-        { id: 'chabola', n: 'la chabola torcida',    x: -641, z: 372.4, w: 6.4, h: 3.7, d: 5.0, rot: -0.35, teja: '#a85a3a', pared: '#e4dac4', inc: -0.06 },
-        { id: 'almacen', n: 'el almacén desvencijado', x: -657, z: 334.4, w: 6.8, h: 3.6, d: 5.2, rot:  0.21, teja: '#747a7f', pared: '#cfc8b8', inc:  0.04 },
-        { id: 'aitana',  n: 'la casa vieja de la esquina', x: -664, z: 372.4, w: 6.2, h: 3.9, d: 5.0, rot: -0.24, teja: '#9c4c34', pared: '#e8dfc9', inc: -0.04 }
-      ]
-    };
+    // Los cuatro pajares de la misión de Santi: paja amontonada en las eras de la entrada de Lagartera. Son inventados.
+    const LAG = { casas: [
+      { id: 'pajar1', n: 'pajar del camino',   x: -1780, z: 992,  w: 8.6, h: 3.7, d: 5.0, rot:  0.35 },
+      { id: 'pajar2', n: 'pajar de la era',    x: -1864, z: 1088, w: 7.4, h: 4.3, d: 5.0, rot: -0.45 },
+      { id: 'pajar3', n: 'pajar del olivar',   x: -1882, z: 1250, w: 8.6, h: 3.7, d: 5.0, rot:  0.15 },
+      { id: 'aitana', n: 'pajar grande',       x: -2034, z: 1187, w: 9.8, h: 4.3, d: 6.2, rot: -0.2 }
+    ] };
 
     /* ---- 5. Gestor de interiores 3D DENTRO de MUNDO + colisiones SDF ---- */
     const calcFloorY = (cx, cz, hw, hd) => {
@@ -276,18 +271,17 @@
       return null;
     };
 
-    // Colisión combinada: interiores + Pistas de Fútbol Sala (detrás última casa) + Lagartera (fuera al oeste)
+    // Colisión combinada: interiores + Pistas de Fútbol Sala (detrás última casa) + pajares de Lagartera
     const campoOrig = campo;
     campo = function(x, z) {
       // 1. Interiores cerrados
       const r = buscaInteriorEn(x, z, 12);
       if (r) return sdfInterior(r, x, z);
 
-      // 3. Lagartera fuera del pueblo (oeste, al final de Calle Lagartera en x=-598, z=347.3)
-      if (x >= -686 && x <= -581 && z >= 310.4 && z <= 398.4) {
-        // el mapa ya sigue por aquí: solo hay que sumar las 4 casas mal puestas al campo de alrededor
+      // 3. Los pajares de las eras de Lagartera
+      if (x < -1765 && x > -2050 && z > 980 && z < 1262) {
         let dLag = campoOrig(x, z);
-        for (const c of LAG.casas) { const dc = sdfCajaRot(x, z, c.x, c.z, c.w * .5, c.d * .5, c.rot); if (dc < dLag) dLag = dc; }
+        for (const c of LAG.casas) { if (Math.abs(x - c.x) > 16 || Math.abs(z - c.z) > 16) continue; const dc = sdfCajaRot(x, z, c.x, c.z, c.w * .5, c.d * .5, c.rot); if (dc < dLag) dLag = dc; }
         return dLag;
       }
 
@@ -685,50 +679,22 @@ else camY = giro;
     const santiActor = nuevoActor('ami', 'santi', posSanti.x, posSanti.z, { intocable: true, arma: null, mira: true });
     santiActor.m.scale.set(1.14, 1.02, 1.14);
 
-    /* ---- 10. LAGARTERA FUERA DEL PUEBLO (borde oeste, final de Calle Lagartera, 4 casas mal puestas) ---- */
-    MONUMENTOS.push({ n: 'Lagartera', x: LAG.centro.x, z: LAG.centro.z, r: 52 });
+    /* ---- 10. LOS PAJARES DE LAGARTERA ---- */
     const llamasLagartera = [];
     const fuegosMallaLag = [];
-    (() => {
-      const g = new THREE.Group();
-      // el camino y la explanada se amoldan al terreno, con el borde comido por la hierba
-      const manto = (x0, x1, z0, z1, n, m, dy, col, o) => { const P = [], C = [], U = [], I = [], k = color(col), rn = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5; return v - Math.floor(v); };
-        for (let j = 0; j <= m; j++) for (let i = 0; i <= n; i++) { let u = i / n, v = j / m, x = x0 + (x1 - x0) * u, z = z0 + (z1 - z0) * v; const px = (x1 - x0) / n * .8, pz = (z1 - z0) / m * .8; if (j == 0 || j == m) z += (j ? -1 : 1) * rn(i, j + o) * pz; if (i == 0) x += rn(j, o) * px; if (i == n) x -= rn(j, o + 5) * px; P.push(x, alto(x, z) + dy, z); C.push(k.r, k.g, k.b, 1); U.push(x / 7, z / 7); if (i < n && j < m) { const q = j * (n + 1) + i; I.push(q, q + n + 1, q + 1, q + 1, q + n + 1, q + n + 2); } }
-        const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); b.setAttribute('color', new THREE.Float32BufferAttribute(C, 4)); b.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); b.setIndex(I); b.computeVertexNormals(); const q = new THREE.Mesh(b, conMat('tierra', { depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3 - o, polygonOffsetUnits: -4 - o })); q.receiveShadow = true; q.renderOrder = 1 + o * .1; g.add(q); };
-      manto(-679, -611, 319.4, 385.4, 34, 34, .09, '#d9c49a', 1); manto(-652, -590, 342.9, 353.9, 40, 6, .12, '#efe0bd', 2);
+    for (const c of LAG.casas) levanta(o => { // pacas apiladas, con las hiladas de arriba más metidas, una lona y una escalera de mano
+      const L = 1.22, A = .62, H = .6, nf = Math.round(c.h / H); let s = 7 + Math.round(-c.x); const rn = () => (s = s * 16807 % 2147483647) / 2147483647;
+      for (let f = 0; f < nf; f++) { const m = f < nf - 2 ? 0 : (f - nf + 3) * .62, W = c.w - m * 2, D = c.d - m * 2, n = Math.round(W / L), k = Math.round(D / A); for (let i = 0; i < n; i++) for (let j = 0; j < k; j++) { if (f < nf - 3 && i && i < n - 1 && j && j < k - 1) continue; const x = -W / 2 + (i + .5) * W / n + (f % 2 ? .12 : -.12), z = -D / 2 + (j + .5) * D / k; o.con('tierra', () => o.geo(new THREE.BoxGeometry(W / n - .03, H - .02, D / k - .03), ['#f6d98c', '#edca76', '#fbe3a2', '#e4bf68'][Math.floor(rn() * 4)], x + rn() * .05, f * H + H / 2 - .12, z + rn() * .05, 0, rn() * .06 - .03, 0)); } }
+      for (let i = 0; i < 9; i++) { const a = rn() * 6.28, r = .5 + rn() * .5; o.geo(new THREE.BoxGeometry(1.1, .5, .6), '#e2bd66', Math.cos(a) * (c.w / 2 + r), .1 + (i % 3) * .02, Math.sin(a) * (c.d / 2 + r), 0, rn() * 3, 0); if (i > 1) break; }
+      const top = nf * H - .1, w = c.w / 2 - 1.1, d = c.d / 2 - 1.1; o.cara([[-w, top, -d], [w * .5, top, -d], [w * .5, top, d], [-w, top, d]], '#2f6a4f', [0, -9, 0]); o.cara([[-w, top, d], [w * .5, top, d], [w * .5, top - .7, d + .75], [-w, top - .55, d + .75]], '#2b6048', [0, top, 0]);
+      for (const q of [-.22, .22]) o.geo(new THREE.BoxGeometry(.06, c.h + .6, .06), '#8a6a42', c.w / 2 - 1.4 + q, c.h / 2, c.d / 2 + .5, -.2, 0, 0); for (let i = 1; i < 8; i++) { const y = i * c.h / 8; o.geo(new THREE.BoxGeometry(.44, .05, .05), '#8a6a42', c.w / 2 - 1.4, y, c.d / 2 + .5 - (y - c.h / 2) * .2, 0, 0, 0); }
+    }, c.x, alto(c.x, c.z), c.z, c.rot);
 
-      // Cartel de carretera a la salida de Calle Lagartera
-      const yC = alto(-600, 339.4);
-      levanta(o => { for (const q of [-1.45, 1.45]) { o.tubo(q, -.5, 0, .05, .05, 4.0, 10, '#9aa0a4'); o.tubo(q, -.1, 0, .16, .14, .14, 10, '#a8a49a'); } o.bisel(0, 2.56, 0, 3.5, .9, .1, '#c9cdd0', .03); }, -600, yC, 339.4, Math.PI / 2);
-      const mCartel = rotulo('LAGARTERA · 0 km', '#1f5fa8', 512, 128);
-      const cartelM = new THREE.Mesh(new THREE.BoxGeometry(3.4, .82, .12), [mMarco, mMarco, mMarco, mMarco, mCartel, mCartel]);
-      cartelM.position.set(-600, yC + 3.0, 339.4); cartelM.rotation.y = Math.PI / 2; g.add(cartelM);
-
-      // 4 casas mal puestas (torcidas, irregulares, tejados inclinados, chapuzas fuera)
-      for (const c of LAG.casas) {
-        const y0 = alto(c.x, c.z), W = c.w / 2, D = c.d / 2, H = c.h, k = c.inc, alm = c.id == 'almacen';
-        levanta(o => {
-          o.con(alm ? 'bloque' : 'cal', () => o.caja(0, -.8, 0, c.w, H + .8, c.d, alm ? '#e2dccd' : c.pared)); o.con('mamp', () => { o.caja(0, -.8, 0, c.w + .1, 1.55 + k * 4, c.d + .1, LADR); for (const s of [-1, 1]) for (let i = 0; i < 6; i++) o.caja(s * (W - .12), i * H / 6, D - .1, i % 2 ? .42 : .3, H / 6 - .02, .28, LADR); });
-          // tejado vencido: cada esquina cae a su aire, como en las casas viejas
-          const e = .42, E1 = [[-W - e, H - .1 + k * 3, D + e], [W + e, H - .1 - k * 2, D + e], [W + e, H - .05 + k * 2.4, -D - e], [-W - e, H - .1 - k * 2.6, -D - e]], c0 = [-W * .55, H + 1.75 - k * 3, .15], c1 = [W * .6, H + 1.6 + k * 4, -.12], caras = [[E1[0], E1[1], c1, c0], [E1[2], E1[3], c0, c1], [E1[1], E1[2], c1], [E1[3], E1[0], c0]];
-          o.con(alm ? 'uralita' : 'teja', () => { for (const q of caras) o.cara(q, alm ? '#b9bcb9' : c.id == 'pajar' ? '#d8bd86' : '#cfa88c', [0, H - 6, 0]); }); for (const q of caras) o.cara(q.map(p => [p[0], p[1] - .07, p[2]]), '#6b4a34', [0, H + 12, 0]); for (let i = 0; i < 4; i++) { const a = E1[i], b = E1[(i + 1) % 4]; o.cara([a, b, [b[0], b[1] - .09, b[2]], [a[0], a[1] - .09, a[2]]], '#7a5238', [0, H, 0]); }
-          for (let i = 0; i < 7; i++) o.geo(new THREE.CylinderGeometry(.055, .06, .5, 7), '#5a3f2a', -W + .3 + i * (c.w - .6) / 6, H - .22, D + .2, Math.PI / 2);
-          // puerta de tablas y ventana con postigos, torcidas
-          const z = D + .055; o.con('madera', () => { for (let i = 0; i < 5; i++) o.geo(new THREE.BoxGeometry(.215, 2.02, .06), '#7a5236', .4 - .46 + i * .23, 1.02, z + .02, 0, 0, k * .8); for (const y of [.45, 1.6]) o.geo(new THREE.BoxGeometry(1.1, .12, .04), '#5f3f29', .4, y, z + .07, 0, 0, k * .8); o.geo(new THREE.BoxGeometry(1.45, .16, .14), '#6a4a33', .4, 2.14, z + .02, 0, 0, k * .8); for (const s of [-1, 1]) o.geo(new THREE.BoxGeometry(.13, 2.1, .12), '#6a4a33', .4 + s * .64, 1.05, z + .02, 0, 0, k * .8); o.geo(new THREE.BoxGeometry(1.3, .1, .14), '#6a4a33', -1.3, 1.62, z + .03, 0, 0, -k * 1.1); o.geo(new THREE.BoxGeometry(1.3, .1, .14), '#6a4a33', -1.3, 2.58, z + .03, 0, 0, -k * 1.1); for (const s of [-1, 1]) o.geo(new THREE.BoxGeometry(.42, .92, .05), '#55704f', -1.3 + s * .82, 2.1, z + .06, 0, s * .22, -k * 1.1); });
-          o.con('cristal', () => o.geo(new THREE.BoxGeometry(1.06, .88, .04), '#ffffff', -1.3, 2.1, z - .01, 0, 0, -k * 1.1)); for (const q of [-.0]) o.geo(new THREE.BoxGeometry(.05, .88, .05), '#5a4030', -1.3, 2.1, z + .03, 0, 0, -k * 1.1); o.geo(new THREE.BoxGeometry(.05, .16, .06), '#22201e', .78, 1.05, z + .08);
-          o.con(alm ? 'visto' : 'cal', () => o.geo(new THREE.BoxGeometry(.6, 2.0, .6), c.pared, -1.2, H + 1.15, -.8, 0, 0, k * 2.2)); o.geo(new THREE.BoxGeometry(.78, .1, .78), '#a5563c', -1.2 - k * 2.2, H + 2.18, -.8, 0, 0, k * 2.2);
-          // palé apoyado fuera, en el mismo sitio
-          o.con('madera', () => { for (let i = 0; i < 5; i++) o.caja(W + .8, .19, .2 + i * .2, 1.2, .025, .13, '#b8935f'); for (const q of [-.5, 0, .5]) o.caja(W + .8 + q, 0, .6, .09, .19, 1, '#a37f4e'); });
-        }, c.x, y0, c.z, c.rot);
-      }
-      E.add(g);
-    })();
-
-    // Icono en el mapa para que Lagartera salga claramente en el borde oeste
+    // en la plaza de Lagartera
     const pLagMapa = {
-      id: 'lagartera_cartel', n: 'Lagartera (afueras oeste)', ic: 'L', c: '#c96f24',
-      x: -605, z: 340.4, txt: 'Cartel de Lagartera',
-      f: () => charla(['Tú', 'Aquí acaba Calle Lagartera y empieza el pueblo de Lagartera... ¡4 casas mal puestas en mitad del campo!'])
+      id: 'lagartera_cartel', n: 'Plaza de Lagartera', ic: 'L', c: '#c96f24',
+      x: -2424.5, z: 1350.5, txt: 'Mirar la plaza de Lagartera',
+      f: () => charla(['Tú', ['Pues muy bonito lo tienen todo. Que no se entere Pepe Pino de que he dicho esto.', 'Aquí un coche de Oropesa canta más que una almeja. Mejor no aparcar mal.', 'Soportales, iglesia, ayuntamiento… Ya. Pero castillo, ninguno.'][Math.floor(Math.random() * 3)]])
     };
     pLagMapa.m = senal(pLagMapa, 1.3, 1.1); PUNTOS.push(pLagMapa);
 
@@ -761,18 +727,18 @@ else camY = giro;
         trabajo('Fuego a Lagartera', function* () {
           limpiaFuegosLag();
           mis.tit = '¡Lagartera en llamas!';
-          mis.sub = 'Las 4 casas ardiendo y Aitana a salvo · +1.800 €';
+          mis.sub = 'Los 4 pajares ardiendo y Aitana a salvo · +1.800 €';
           yield* hablan(
             ['Santi', '¡Eh! Ven a las pistas, que estoy echando humo. Los de Lagartera nos han rajado la pancarta de la Peña el Jaleo y se están riendo de todo Oropesa.'],
             ['Tú', '¿Y qué quieres hacer, Santi?'],
-            ['Santi', 'Coge estas granadas y el quad, sal por la Calle Lagartera y préndele fuego a las 4 casas mal puestas de allí. Ojo, que tienen vigilancia.'],
-            ['Santi', 'Eso sí... mi novia Aitana es de allí. Hoy en teoría estaba en Talavera, así que tranquilo. ¡Quema las cuatro!']
+            ['Santi', 'Coge estas granadas y el quad, tira por la Calle Lagartera todo recto hasta su pueblo y préndeles fuego a los 4 pajares de las eras. Solo la paja, ¿eh? Y ojo, que tienen vigilancia.'],
+            ['Santi', 'Eso sí... mi novia Aitana es de allí y a veces se echa la siesta en el pajar grande. Hoy en teoría estaba en Talavera, así que tranquilo. ¡Quema los cuatro!']
           );
           J.gran = Math.max(J.gran || 0, 6);
-          cocheCerca('quad', '#b83227'); nota('Coge el quad de Santi y sal por la Calle Lagartera', 5);
+          cocheCerca('quad', '#b83227'); nota('Coge el quad de Santi y ve a Lagartera por la carretera vieja', 5);
           for (let i = 0; i < LAG.casas.length; i++) {
             const c = LAG.casas[i];
-            objetivo(`Prende fuego a ${c.n} en Lagartera (${i + 1}/4)`);
+            objetivo(`Prende fuego al ${c.n}, en Lagartera (${i + 1}/4)`);
             ponMeta({ x: c.x, z: c.z }, 3.4);
             let guardas = null;
             while (dist(pos(), c) > 8.5) {
@@ -784,22 +750,22 @@ else camY = giro;
             prendeCasaLag(c);
             if (i === 0) {
               pide(2);
-              charla(['Tú', '¡Primera casa ardiendo! Menuda columna de humo sale de Lagartera...']);
+              charla(['Tú', '¡Primer pajar ardiendo! Esta humareda se ve desde el castillo...']);
             } else if (i === 2) {
               pide(3);
               yield* hablan(
-                ['Santi', '¡HOSTIA! ¡PARA TODO! Me acaba de escribir Aitana... ¡QUE NO SE FUE A TALAVERA! Está en la cuarta casa de Lagartera y el fuego llega allí.'],
+                ['Santi', '¡HOSTIA! ¡PARA TODO! Me acaba de escribir Aitana... ¡QUE NO SE FUE A TALAVERA! ¡Está durmiendo la siesta en el pajar grande y el viento lleva el fuego para allá!'],
                 ['Tú', '¡Mierda, Santi! Le abro un cortafuegos y la saco ya mismo.']
               );
-              mis.cuenta = 45;
+              mis.cuenta = 60;
             }
           }
-          // Rescate de Aitana justo fuera de la 4ª casa en llamas
-          const pAitana = { x: -656, z: 370.4 };
+          // Rescate de Aitana junto al pajar grande en llamas
+          const pAitana = cerca(LAG.casas[3].x + 2, LAG.casas[3].z - 7.5, .9);
           const aitana = nuevoActor('ami', 'aitana', pAitana.x, pAitana.z, { intocable: true, arma: null, mira: true, manos: true });
           mis.cosas.push(aitana); mis.blip = aitana;
-          for (const [gx, gz] of [[-647, 361.4], [-643, 369.4]]) {
-            const g = nuevoActor('galgo', 'galgo0', gx, gz, { hostil: true, fijo: true, arma: 'pistola', vida: 65 });
+          for (const [gx, gz] of [[12, -9], [14, 4]]) {
+            const q = cerca(LAG.casas[3].x + gx, LAG.casas[3].z + gz, .8), g = nuevoActor('galgo', 'galgo0', q.x, q.z, { hostil: true, fijo: true, arma: 'pistola', vida: 65 });
             mis.cosas.push(g);
           }
           mis.cuenta = 40; objetivo('¡Saca a Aitana de entre las llamas, corre!');
@@ -807,7 +773,7 @@ else camY = giro;
           while (dist(pos(), pAitana) > 5.5) { if (mis.cuenta <= 0) falla('No has llegado a tiempo a por Aitana'); yield; }
           mis.cuenta = null; ponMeta(null);
           yield* hablan(
-            ['Aitana', '¡¿Pero qué habéis hecho?! ¡Habéis quemado las 4 casas de Lagartera!'],
+            ['Aitana', '¡¿Pero qué habéis hecho?! ¡Habéis quemado la paja de todo el pueblo! ¡Y yo dentro!'],
             ['Tú', '¡Me manda Santi! ¡Sube rápido que volvemos a las pistas de Oropesa!']
           );
           quitaActor(aitana); mis.blip = null; ruido(.18, 420, .14);
@@ -823,7 +789,7 @@ else camY = giro;
           mis.cuenta = null; ponMeta(null); limpia();
           yield* hablan(
             ['Santi', '¡AITANA! ¡Estás bien! Perdóname, cariño, se nos fue un poco de las manos...'],
-            ['Aitana', '¡Un poco dice! ¡Has quemado 4 casas! Ya hablaremos tú y yo, Santi...'],
+            ['Aitana', '¡Un poco dice! ¡Que me he despertado echando humo! Ya hablaremos tú y yo, Santi...'],
             ['Santi', 'Toma 1.800 €, máquina. Me has salvado el pellejo hoy.']
           );
           partida.santi = 1; salva();

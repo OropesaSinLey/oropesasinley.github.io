@@ -32,7 +32,7 @@ const hazRed = (conf = {}) => {
   const num = (v, m) => { v = +v; return isFinite(v) ? Math.max(-m, Math.min(m, v)) : 0; };
   const limpia = j => ({ n: String(j && j.n || 'Anónimo').replace(/[^\p{L}\p{N} ._-]/gu, '').trim().slice(0, 12) || 'Anónimo', veh: Math.max(0, Math.round(num(j && j.veh, 9))), col: Math.round(num(j && j.col, 9)) & 3 });
   // [tiempo, x, z, rumbo, velocidad, giro, señales, modelo, color, arma, vida, disparos, con quién va, ropa]
-  const TOPES = [1e12, 1500, 1500, 1e4, 60, 2, 1023, 40, 60, 20, 100, 1000, 99, 20], TOPESB = [...TOPES, 1500, 1500, 200, 1e4, 3, 20, 255, 30], estadoDe = e => Array.isArray(e) && e.length >= TOPES.length ? (e.length >= TOPESB.length ? TOPESB : TOPES).map((t, i) => num(e[i], t)) : null; // los ocho últimos solo viajan en La Batalla del Castillo
+  const TOPES = [1e12, 3200, 3200, 1e4, 60, 2, 1023, 40, 60, 20, 100, 1000, 99, 20], TOPESB = [...TOPES, 3200, 3200, 200, 1e4, 3, 20, 255, 30], estadoDe = e => Array.isArray(e) && e.length >= TOPES.length ? (e.length >= TOPESB.length ? TOPESB : TOPES).map((t, i) => num(e[i], t)) : null; // los ocho últimos solo viajan en La Batalla del Castillo
   const envia = (c, m) => { try { if (c && c.open && !(m.t.toLowerCase() == 'e' && (c.srv ? c.cola : c.dataChannel && c.dataChannel.bufferedAmount) > 6000)) c.send(m); } catch (e) {} };
   const todos = (m, menos) => cons.forEach((c, id) => id != menos && envia(c, m));
   const carga = () => lib || (lib = new Promise((si, no) => { const s = document.createElement('script'); s.src = 'peerjs.min.js?v=1'; s.onload = si; s.onerror = () => { lib = null; s.remove(); no(new Error('red')); }; document.body.append(s); }));

@@ -1,4 +1,4 @@
-OROPESA SIN LEY v44 - COMO JUGARLO Y COMO EDITARLO
+OROPESA SIN LEY v45 - COMO JUGARLO Y COMO EDITARLO
 
 PARA JUGAR
 1. Descomprime el ZIP entero (no lo abras desde dentro del ZIP).
@@ -18,6 +18,9 @@ manejo.js     Como se conducen los vehiculos: motor, agarre, derrapes, saltos, a
 calle.js      Habilidades, pelea, frases de la gente (lista DICE), cuadrilla, casas y trabajos nuevos.
 afueras.js    Datos de las afueras: carreteras, rotondas, puentes, edificios, arboles, relieve y la foto aerea del suelo.
 campo.js      Levanta las afueras en 3D: letras de OROPESA, gasolineras, estacion y tren, autovia, senales, cementerio.
+lagartera_mapa.js     Datos de Lagartera: calles, casas, tapias, relieve, via del tren y arboles. Se genera solo: no tocar.
+lagartera_pueblo.js   Lo hecho a mano de Lagartera: iglesia, ayuntamiento, soportales, plazas, comercios y letreros.
+lagfoto_o.webp, lagfoto_s.webp   Foto aerea del suelo de Lagartera y de los campos del sur.
 calco.js      Tapias y patios calcados del Catastro y la foto aerea.
 vistas.js     Aspecto de las tapias de cada casa, segun la foto de fachada del Catastro.
 cierres.js    Une cada tapia con la casa o la tapia de al lado. Se genera solo.

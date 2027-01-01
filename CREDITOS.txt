@@ -1,4 +1,4 @@
-OROPESA SIN LEY v30 (escala real 1:1) - CREDITOS Y LICENCIAS
+OROPESA SIN LEY v45 (escala real 1:1) - CREDITOS Y LICENCIAS
 
 Datos y referencias del mapa (tambien visibles en el menu del juego)
 - Plano: (c) Instituto Geografico Nacional (IGN), CC BY 4.0, y Catastro
@@ -15,6 +15,11 @@ Datos y referencias del mapa (tambien visibles en el menu del juego)
 - Suelo de la Plaza del Navarro: dibujado siguiendo la foto aerea PNOA, (c) Instituto Geografico Nacional, CC BY 4.0. Firme de caminos y carreteras: (c) colaboradores de OpenStreetMap, ODbL
 - Tapias y patios: lindes de parcela de la Direccion General del Catastro (consulta del 29-12-2026) y foto aerea PNOA, (c) Instituto Geografico Nacional, CC BY 4.0
 - Fachadas: Wikimedia Commons y "multimodaal" en Mapillary, CC BY-SA 4.0
+- Lagartera (archivos lagartera_mapa.js, lagfoto_o.webp y lagfoto_s.webp):
+  casas, plantas, tapias y antiguedad, Direccion General del Catastro (consulta del 1-1-2027);
+  calles, caminos y via del tren, (c) colaboradores de OpenStreetMap, ODbL;
+  relieve MDT05 y foto aerea PNOA, (c) Instituto Geografico Nacional, CC BY 4.0, reducidos y con el color ajustado
+- Iglesia, ayuntamiento y plazas de Lagartera: modelados mirando fotos de Wikimedia Commons de 19Tarrestnom65 y Borjaanimal, CC BY-SA 4.0
 - Fotos de la pantalla de carga (recortadas y con filtro), Wikimedia Commons, CC BY-SA 4.0:
   castillo de Oropesa, (c) Borjaanimal; vista desde el castillo, (c) Benjamin Nunez Gonzalez
 
