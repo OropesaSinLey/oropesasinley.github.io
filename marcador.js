@@ -78,7 +78,7 @@ const MARCA = (() => {
   let deP = false; function abreT() { deP = !$('#pausa').hidden; $('#pausa').hidden = true; B.hidden = false; pintaT(); trae(); manda(); }
   function cierraT(sigue) { B.hidden = true; if (sigue) return sigue_(); if (deP) $('#pausa').hidden = false; }
   $('#tb-x').onclick = () => cierraT(); [...$('#tb-pes').children].forEach(b => { b.type = 'button'; b.onclick = () => { pes = b.dataset.v; pintaT(); }; });
-  { const b = $c('button', 'bs', 'Marcador'); b.id = 'b-tabla'; b.onclick = abreT; $('#b-jugar').before(b); const p = $c('button', 'bs', 'Marcador'); p.id = 'p-tabla'; p.onclick = abreT; $('#p-menu').before(p); }
+  { const b = $c('button', '', 'Marcador'); b.id = 'b-tabla'; b.onclick = abreT; $('#b-ajustes').before(b); const p = $c('button', '', 'Marcador'); p.id = 'p-tabla'; p.onclick = abreT; $('#p-menu').before(p); }
   if (cu) { pon(cu); setTimeout(() => manda(), 6000); }
   return { get cuenta() { return cu; }, get cola() { return cola_; }, abre: abreT, manda, pideNombre, repiteH, TODAS };
 })();

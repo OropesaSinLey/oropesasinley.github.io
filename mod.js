@@ -693,7 +693,7 @@ else camY = giro;
     // en la plaza de Lagartera
     const pLagMapa = {
       id: 'lagartera_cartel', n: 'Plaza de Lagartera', ic: 'L', c: '#c96f24',
-      x: -2424.5, z: 1350.5, txt: 'Mirar la plaza de Lagartera',
+      x: -2431, z: 1345, txt: 'Mirar la plaza de Lagartera',
       f: () => charla(['Tú', ['Pues muy bonito lo tienen todo. Que no se entere Pepe Pino de que he dicho esto.', 'Aquí un coche de Oropesa canta más que una almeja. Mejor no aparcar mal.', 'Soportales, iglesia, ayuntamiento… Ya. Pero castillo, ninguno.'][Math.floor(Math.random() * 3)]])
     };
     pLagMapa.m = senal(pLagMapa, 1.3, 1.1); PUNTOS.push(pLagMapa);

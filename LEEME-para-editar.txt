@@ -1,4 +1,4 @@
-OROPESA SIN LEY v45 - COMO JUGARLO Y COMO EDITARLO
+OROPESA SIN LEY v46 - COMO JUGARLO Y COMO EDITARLO
 
 PARA JUGAR
 1. Descomprime el ZIP entero (no lo abras desde dentro del ZIP).
@@ -54,6 +54,8 @@ caras.js      Las caras en caricatura. Cada persona es una ficha dentro de FICHA
 misiones.js   Historia principal, dialogos y tiendas.
 extras.js     Mas misiones, taxi, ropa del protagonista, granadas.
 ciudad.js     Garaje, carreras, barrios y las dos ultimas misiones.
+menu.js       Menu de partida (donde empiezas: Oropesa o Lagartera), ajustes por apartados y creditos. El aspecto esta en index.html (#menu y #pausa).
+menu_fondo.webp, menu_titulo.webp, bebas.woff2   Imagen del menu, letras del titulo y tipo de letra.
 juego.js      Controles, camara, mapa y menus.
 mundo.js      Trafico, policia, peatones y golpes.
 online.js y red.js   Multijugador.

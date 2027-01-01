@@ -1,4 +1,4 @@
-OROPESA SIN LEY v45 (escala real 1:1) - CREDITOS Y LICENCIAS
+OROPESA SIN LEY v46 (escala real 1:1) - CREDITOS Y LICENCIAS
 
 Datos y referencias del mapa (tambien visibles en el menu del juego)
 - Plano: (c) Instituto Geografico Nacional (IGN), CC BY 4.0, y Catastro
@@ -23,12 +23,15 @@ Datos y referencias del mapa (tambien visibles en el menu del juego)
 - Fotos de la pantalla de carga (recortadas y con filtro), Wikimedia Commons, CC BY-SA 4.0:
   castillo de Oropesa, (c) Borjaanimal; vista desde el castillo, (c) Benjamin Nunez Gonzalez
 
+Letra de los menus: Bebas Neue, (c) 2010 Dharma Type, licencia SIL Open Font License 1.1 (http://scripts.sil.org/OFL)
+Imagen del menu: aportada por el autor del juego
+
 Bibliotecas
 - three.js r188, (c) 2010-2026 Three.js Authors, licencia MIT (https://threejs.org)
 - PeerJS, licencia MIT (https://peerjs.com)
 
 Texturas, relieves, cielo, vegetacion, personajes y vehiculos del juego:
-generados por codigo dentro del propio juego. Salvo la foto aerea del suelo (PNOA) y las dos de la pantalla de carga, no hay fotos, modelos ni texturas de terceros.
+generados por codigo dentro del propio juego. Salvo la foto aerea del suelo (PNOA) y las dos de la pantalla de carga, y de la imagen del menu, no hay fotos, modelos ni texturas de terceros.
 Las marcas de las gasolineras son inventadas.
 
 Personajes, bandas e historia son inventados; los comercios del pueblo no tienen nada que ver.
