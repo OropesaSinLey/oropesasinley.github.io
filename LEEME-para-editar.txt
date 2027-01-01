@@ -1,4 +1,4 @@
-OROPESA SIN LEY v49 - COMO JUGARLO Y COMO EDITARLO
+OROPESA SIN LEY v50 - COMO JUGARLO Y COMO EDITARLO
 
 PARA JUGAR
 1. Descomprime el ZIP entero (no lo abras desde dentro del ZIP).
@@ -24,6 +24,9 @@ lagfoto_o.webp, lagfoto_s.webp   Foto aerea del suelo de Lagartera y de los camp
 torralba_mapa.js      Datos de Torralba de Oropesa: calles, casas, tapias, relieve, vias y arboles. Se genera solo: no tocar.
 torralba_pueblo.js   Lo hecho a mano de Torralba: iglesia, ayuntamiento, torre del reloj, plaza con los verracos, comercios y letreros.
 torfoto_no.webp, torfoto_ne.webp, torfoto_e.webp   Foto aerea del suelo de Torralba y de los campos de alrededor.
+herreruela_mapa.js   Datos de Herreruela de Oropesa. Se genera solo: no tocar. El mapa son ya dos cajas pegadas (AFUERAS.mundo.cajas), no un rectangulo.
+herreruela_pueblo.js   Lo hecho a mano de Herreruela: iglesia de San Ildefonso, su cerca y el ayuntamiento.
+herfoto_n.webp, herfoto_s.webp   Foto aerea del suelo de Herreruela y sus campos.
 calco.js      Tapias y patios calcados del Catastro y la foto aerea.
 vistas.js     Aspecto de las tapias de cada casa, segun la foto de fachada del Catastro.
 cierres.js    Une cada tapia con la casa o la tapia de al lado. Se genera solo.

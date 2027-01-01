@@ -1,4 +1,4 @@
-OROPESA SIN LEY v49 (escala real 1:1) - CREDITOS Y LICENCIAS
+OROPESA SIN LEY v50 (escala real 1:1) - CREDITOS Y LICENCIAS
 
 Datos y referencias del mapa (tambien visibles en el menu del juego)
 - Plano: (c) Instituto Geografico Nacional (IGN), CC BY 4.0, y Catastro
@@ -25,6 +25,9 @@ Datos y referencias del mapa (tambien visibles en el menu del juego)
     Calles, caminos y carreteras: (c) colaboradores de OpenStreetMap, licencia ODbL
     Relieve y foto aerea: CC BY 4.0 Instituto Geografico Nacional de Espana (scne.es), modificados
 - Iglesia, ayuntamiento, torre del reloj y plaza de Torralba: modelados mirando fotos de Wikimedia Commons de Rodelar, CC BY-SA 4.0
+- Herreruela de Oropesa (archivos herreruela_mapa.js, herfoto_n.webp y herfoto_s.webp): Direccion General del Catastro; (c) colaboradores de OpenStreetMap, ODbL;
+    relieve y foto aerea, CC BY 4.0 Instituto Geografico Nacional de Espana (scne.es), modificados
+- Iglesia y ayuntamiento de Herreruela: modelados mirando fotos de Wikimedia Commons de Rodelar y 19Tarrestnom65, CC BY-SA 4.0
 - Fotos de la pantalla de carga (recortadas y con filtro), Wikimedia Commons, CC BY-SA 4.0:
   castillo de Oropesa, (c) Borjaanimal; vista desde el castillo, (c) Benjamin Nunez Gonzalez
 

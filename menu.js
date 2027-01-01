@@ -4,7 +4,7 @@
   /* ---- dónde empiezas ---- */
   // solo se mueve al muñeco en el menú y sin misión a medias; al volver al menú desde una partida, si no cambias de pueblo sigues donde estabas
   function mudate(v) { if (v == SALIDA.k) return; if (mis) { nota('Termina antes la misión', 3); return; } SALIDA.elige(v); if (est != 'menu') return; SALIDA.muda(); }
-  if (TORR.nada) $('#m-sal [data-v=torralba]').remove();
+  if (TORR.nada) $('#m-sal [data-v=torralba]').remove(); if (HERR.nada) $('#m-sal [data-v=herreruela]').remove();
   eligeEn('#m-sal>div', mudate, () => SALIDA.k);
   /* ---- apartados ---- */
   let pes = lee('pes', 'graf'); const B = [...$('#p-pes').children], H = [...P.querySelectorAll('.pp')]; if (!B.some(b => b.dataset.v == pes)) pes = 'graf';
