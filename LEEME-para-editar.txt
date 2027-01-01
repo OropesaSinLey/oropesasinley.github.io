@@ -1,4 +1,4 @@
-OROPESA SIN LEY v47 - COMO JUGARLO Y COMO EDITARLO
+OROPESA SIN LEY v48 - COMO JUGARLO Y COMO EDITARLO
 
 PARA JUGAR
 1. Descomprime el ZIP entero (no lo abras desde dentro del ZIP).
@@ -21,6 +21,9 @@ campo.js      Levanta las afueras en 3D: letras de OROPESA, gasolineras, estacio
 lagartera_mapa.js     Datos de Lagartera: calles, casas, tapias, relieve, via del tren y arboles. Se genera solo: no tocar.
 lagartera_pueblo.js   Lo hecho a mano de Lagartera: iglesia, ayuntamiento, soportales, plazas, comercios y letreros.
 lagfoto_o.webp, lagfoto_s.webp   Foto aerea del suelo de Lagartera y de los campos del sur.
+torralba_mapa.js      Datos de Torralba de Oropesa: calles, casas, tapias, relieve, vias y arboles. Se genera solo: no tocar.
+torralba_pueblo.js   Lo hecho a mano de Torralba: iglesia, ayuntamiento, torre del reloj, plaza con los verracos, comercios y letreros.
+torfoto_no.webp, torfoto_ne.webp, torfoto_e.webp   Foto aerea del suelo de Torralba y de los campos de alrededor.
 calco.js      Tapias y patios calcados del Catastro y la foto aerea.
 vistas.js     Aspecto de las tapias de cada casa, segun la foto de fachada del Catastro.
 cierres.js    Une cada tapia con la casa o la tapia de al lado. Se genera solo.
@@ -54,7 +57,7 @@ caras.js      Las caras en caricatura. Cada persona es una ficha dentro de FICHA
 misiones.js   Historia principal, dialogos y tiendas.
 extras.js     Mas misiones, taxi, ropa del protagonista, granadas.
 ciudad.js     Garaje, carreras, barrios y las dos ultimas misiones.
-menu.js       Menu de partida (donde empiezas: Oropesa o Lagartera), ajustes por apartados y creditos. El aspecto esta en index.html (#menu y #pausa).
+menu.js       Menu de partida (donde empiezas: Oropesa, Lagartera o Torralba), ajustes por apartados y creditos. El aspecto esta en index.html (#menu y #pausa).
 menu_fondo.webp, menu_titulo.webp, bebas.woff2   Imagen del menu, letras del titulo y tipo de letra.
 juego.js      Controles, camara, mapa y menus.
 mundo.js      Trafico, policia, peatones, los cerdos sueltos de Lagartera y golpes.
