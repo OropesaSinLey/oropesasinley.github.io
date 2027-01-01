@@ -168,6 +168,9 @@ c+=(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/
   /* ================= un cuadro ================= */
   const info = { calls: 0, triangles: 0 };
   function prepara(r, d) { R = r; dinamicos = d; }
+  // (v51) Deja encargados los programas de la tarjeta tal como se van a usar (con niebla y con el mismo destino), para que se hagan mientras se carga lo demás.
+  // Sin «ya», es un adelanto a mitad de carga: solo en móvil, donde las luces y los reflejos ya son los definitivos.
+  function compila(E, cam, ya) { if (!ya && ALTA) return; const f = E.fog, t = R.getRenderTarget(); if (!f) E.fog = new THREE.Fog(0, 1, 2); try { if (Q.nivel > 0) { medida(); R.setRenderTarget(rt); } R.compile(E, cam); } finally { E.fog = f; R.setRenderTarget(t); } }
   function pinta(E, cam, sol, centro) { R.info.autoReset = false; R.info.reset(); NUCLEO.matrices(E); const au = E.autoUpdate; E.autoUpdate = false; luces(cam.position, performance.now()/1000); if (ALTA) { U.uGd.value.w = R.toneMappingExposure; uF.e.value = R.toneMappingExposure; }
     if (Q.vivas) sombrasVivas(E, sol, centro); info.vivas = R.info.render.calls;
     if (Q.nivel > 0) { medida(); R.setRenderTarget(rt); R.render(E, cam); info.calls = R.info.render.calls; info.triangles = R.info.render.triangles; uAO.tD.value = uBl.tD.value = rt.depthTexture; uAO.nf.value.set(cam.near, cam.far); uAO.p.value.set(1/cam.projectionMatrix.elements[0], 1/cam.projectionMatrix.elements[5], 0, 0);
@@ -182,5 +185,5 @@ c+=(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/
   // para fotos pequeñas (retratos, armas): que la r188 las pinte ya reveladas, como si fueran la pantalla
   const captura = (w, h) => { const t = new THREE.WebGLRenderTarget(w, h, { colorSpace: THREE.SRGBColorSpace }); t.isXRRenderTarget = true; return t; };
 
-  return { ALTA, FINO, GL2, TACTO, LIGERO, cieloN, U, Q, HORIZONTE: '\n'+ALUZ+HORIZONTE, planoG, captura, foco: foco3, quita, focos, get interior() { return interior; }, set interior(v) { interior = v; }, prepara, pinta, info, grado: uF, marca, comun, lin };
+  return { ALTA, FINO, GL2, TACTO, LIGERO, cieloN, U, Q, HORIZONTE: '\n'+ALUZ+HORIZONTE, planoG, captura, foco: foco3, quita, focos, get interior() { return interior; }, set interior(v) { interior = v; }, prepara, pinta, compila, info, grado: uF, marca, comun, lin };
 })();

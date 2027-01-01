@@ -1,4 +1,4 @@
-OROPESA SIN LEY v50 - COMO JUGARLO Y COMO EDITARLO
+OROPESA SIN LEY v51 - COMO JUGARLO Y COMO EDITARLO
 
 PARA JUGAR
 1. Descomprime el ZIP entero (no lo abras desde dentro del ZIP).
@@ -52,6 +52,9 @@ nucleo.js     Ahorro de cuentas y de memoria: carteles que se dibujan solo al ve
 lote.js       Pueblo por sectores: solo esta en la tarjeta grafica lo que se puede ver; el resto espera comprimido sin perdida.
              (v49) Las piezas van por cuadros de 600 m guardados en el disco del aparato; en la memoria solo estan los de alrededor de quien juega.
 zonas.js      (v49) Las cuadriculas del mapa (por donde se anda, rutas, alturas, hierba) partidas en losetas: solo se abren las que se usan.
+rejillas.bin  (v51) Por donde se anda y las rutas de todo el mapa, ya calculado (comprimido). Lleva la huella de las casas, calles, muros y arboles:
+              si cambias algo de eso no pasa nada, el juego lo nota y lo calcula el solo como antes (tarda unos segundos mas en cargar).
+              Para rehacerlo: avisar a Claude. Con ?rejillas al final de la direccion se ignora el archivo, y con ?errores salen los fallos de sombreadores.
 pixeles.js, obrero.js   Dibujan ladrillos, piedras y suelos en un hilo aparte durante la carga.
 _headers      Para Cloudflare: guarda los archivos 30 dias. Si cambias un .js, sube tambien el numero ?v= en index.html o la gente vera el antiguo.
 bmw.js        Mision "El BMW no se toca": dialogos, pistas, los tres sospechosos y el final.
