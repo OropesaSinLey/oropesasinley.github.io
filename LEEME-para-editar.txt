@@ -92,6 +92,7 @@ IMPORTANTE
 MARCADOR (v40)
 marcador.js: nombre del jugador, cronómetro de carreras y misiones, pantalla del marcador y repeticiones contrarreloj.
 functions/api: servidor del marcador en Cloudflare Pages, con la base de datos D1 «oropesa-marcador» (variable BD). En _reglas.js está el tiempo mínimo admitido de cada prueba. _routes.json hace que solo /api pase por el servidor.
+El marcador apunta tambien cuando juega cada nombre y cuanto rato (ruta juega); la lista solo la ve el creador, con su direccion privada.
 Fuera de oropesasinley.pages.dev el juego funciona igual, pero sin marcador común.
 
 OPTIMIZACION (v42)
